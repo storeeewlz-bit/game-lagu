@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic Tac To | Sesi Potret</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:#fff8e9;color:#3c2418;}
+.background{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(135deg,#fff8e9,#fff0d2,#f9dce4);}
+.circle{position:absolute;border-radius:50%;opacity:.5;}
+.circle.one{width:350px;height:350px;background:#ffd166;top:-120px;left:-100px;}
+.circle.two{width:400px;height:400px;background:#a9dfae;right:-130px;top:35%;}
+.circle.three{width:280px;height:280px;background:#f5a5bb;left:-100px;bottom:5%;}
+nav{position:fixed;top:0;width:100%;height:72px;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:0 7%;background:#fffaf0e8;backdrop-filter:blur(15px);border-bottom:2px solid #3c241812;}
+.logo{font-family:'Fredoka';font-size:25px;font-weight:700;}
+.logo span{color:#ef6d35;}
+.menu{display:flex;gap:25px;}
+.menu a{text-decoration:none;color:#3c2418;font-weight:800;font-size:14px;}
+.menu a:hover{color:#ef6d35;}
+.hero{min-height:100vh;padding:130px 7% 80px;display:flex;align-items:center;position:relative;}
+.hero-content{max-width:1100px;width:100%;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;}
+.badge{display:inline-block;background:white;border:2px solid #3c241815;padding:8px 15px;border-radius:30px;font-size:12px;font-weight:900;margin-bottom:20px;}
+.hero h1{font-family:'Fredoka';font-size:clamp(60px,9vw,110px);line-height:.9;}
+.orange{color:#ef6d35;}
+.green{color:#5baa65;}
+.hero p{max-width:620px;color:#756960;font-size:18px;line-height:1.7;margin:25px 0;}
+.btn{display:inline-block;border:none;border-radius:14px;padding:14px 23px;background:#ef6d35;color:white;font-weight:900;text-decoration:none;cursor:pointer;box-shadow:0 7px 0 #c85328;transition:.15s;}
+.btn:hover{transform:translateY(3px);box-shadow:0 4px 0 #c85328;}
+.btn.green-btn{background:#70b878;box-shadow:0 7px 0 #4f9758;margin-left:8px;}
+.hero-board{background:#fffdf6;padding:30px;border-radius:35px;border:3px solid #3c241820;box-shadow:10px 12px 0 #3c241815;transform:rotate(2deg);}
+.board-preview{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+.preview-cell{aspect-ratio:1;display:grid;place-items:center;background:#ffe8b4;border-radius:17px;font-family:'Fredoka';font-size:48px;font-weight:700;}
+.preview-cell:nth-child(odd){color:#ef6d35;}
+.preview-cell:nth-child(even){color:#5daa67;}
+section{padding:110px 7%;}
+.container{max-width:1100px;margin:auto;}
+.section-title{text-align:center;margin-bottom:50px;}
+.section-title small{color:#ef6d35;font-weight:900;letter-spacing:2px;}
+.section-title h2{font-family:'Fredoka';font-size:clamp(38px,5vw,60px);margin:8px 0;}
+.section-title p{color:#756960;max-width:650px;margin:auto;line-height:1.6;}
+.about-text{max-width:850px;margin:auto;text-align:center;color:#756960;font-size:18px;line-height:1.9;}
+.cards{margin-top:45px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.card{background:#fffdf7;border:2px solid #3c241815;border-radius:25px;padding:28px;box-shadow:7px 8px 0 #3c241810;}
+.card-icon{font-size:42px;}
+.card h3{font-family:'Fredoka';font-size:25px;margin:14px 0 8px;}
+.card p{color:#756960;line-height:1.6;}
+.games{display:grid;grid-template-columns:1.4fr .8fr;gap:22px;}
+.game-card{background:#fffdf7;border:2px solid #3c241820;border-radius:28px;padding:32px;box-shadow:8px 9px 0 #3c241812;}
+.game-card.featured{background:#fff0d1;}
+.tag{display:inline-block;background:#70b878;color:white;padding:6px 11px;border-radius:20px;font-size:11px;font-weight:900;margin-bottom:12px;}
+.game-card h3{font-family:'Fredoka';font-size:36px;}
+.game-card p{color:#71645c;line-height:1.7;margin:12px 0 25px;}
+.history{background:#3c2418;color:#fff8e9;border-radius:35px;padding:45px;}
+.history h2{font-family:'Fredoka';font-size:45px;margin:10px 0 18px;}
+.history p{color:#e8d8ca;line-height:1.8;}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px;}
+.timeline-card{background:#ffffff12;border:1px solid #ffffff18;padding:20px;border-radius:18px;}
+.timeline-card strong{font-family:'Fredoka';font-size:25px;color:#ffd166;}
+#play{background:#fffdf7;}
+.game-area{max-width:600px;margin:auto;text-align:center;}
+.turn{font-family:'Fredoka';color:#ef6d35;font-size:22px;margin-bottom:18px;}
+.score{display:flex;justify-content:center;gap:10px;margin-bottom:20px;}
+.score div{background:#fff0d1;padding:10px 18px;border-radius:12px;font-weight:800;}
+.score b{font-size:22px;margin-left:5px;}
+.game-board{width:min(90vw,450px);aspect-ratio:1;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+.cell{border:2px solid #3c241818;border-radius:18px;background:#fff0d1;color:#3c2418;font-family:'Fredoka';font-size:72px;font-weight:700;cursor:pointer;}
+.cell:hover{background:#ffe2a4;}
+.cell.x{color:#ef6d35;}
+.cell.o{color:#5baa65;}
+.music-button{position:fixed;right:20px;bottom:20px;z-index:200;border:2px solid #3c241820;background:#fffdf7;color:#3c2418;padding:13px 18px;border-radius:50px;font-weight:900;cursor:pointer;box-shadow:4px 5px 0 #3c241812;transition:all 0.3s ease;}
+.music-button:hover{transform:scale(1.05);}
+footer{text-align:center;padding:45px;color:#776b63;border-top:2px solid #3c241812;}
+
+/* 🎬 VIDEO DI TENGAH — HITAM PUTIH OTOMATIS */
+#video-container{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    z-index:40;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    pointer-events:none;
+    opacity:0;
+    transition:opacity 0.8s ease;
+}
+#video-container.aktif{
+    opacity:1;
+}
+#video-latar{
+    width:90%;
+    max-width:800px;
+    border-radius:20px;
+    box-shadow:0 0 50px rgba(0,0,0,0.3);
+    filter:grayscale(100%);
+}
+
+/* 🎤 LIRIK — HITAM PUTIH, JELAS DI ATAS VIDEO */
+#lirik-container{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    z-index:50;
+    pointer-events:none;
+    text-align:center;
+    width:90%;
+    max-width:750px;
+    opacity:0;
+    transition:opacity 0.5s ease;
+}
+#lirik-container.aktif{
+    opacity:1;
+}
+#lirik-teks{
+    font-family:'Fredoka';
+    font-size:clamp(28px,6vw,48px);
+    font-weight:800;
+    color:#000;
+    -webkit-text-stroke:1px #fff;
+    text-shadow:
+        2px 2px 0 #fff,
+        -2px -2px 0 #fff,
+        2px -2px 0 #fff,
+        -2px 2px 0 #fff,
+        0 0 20px rgba(255,255,255,0.9);
+    line-height:1.6;
+}
+.lirik-baris{
+    opacity:0;
+    transform:translateY(20px);
+    transition:all 0.4s ease;
+    display:none;
+}
+.lirik-baris.terlihat{
+    opacity:1;
+    transform:translateY(0);
+    display:block;
+}
+
+@media(max-width:800px){
+    .hero-content{grid-template-columns:1fr;}
+    .hero-board{max-width:430px;margin:auto;}
+    .cards{grid-template-columns:1fr;}
+    .games{grid-template-columns:1fr;}
+    .timeline{grid-template-columns:1fr;}
+    .menu{gap:10px;}
+    .menu a{font-size:11px;}
+    #video-latar{width:95%;}
+}
+</style>
+</head>
+<body>
+
+<!-- 🎬 VIDEO DARI LINK KAMU — Otomatis Hitam Putih! -->
+<div id="video-container">
+    <video id="video-latar" loop muted playsinline crossorigin="anonymous">
+        <source src="https://files.catbox.moe/013kxr.mp4" type="video/mp4">
+        Browser tidak mendukung video.
+    </video>
+</div>
+
+<!-- 🎤 LIRIK LAGU -->
+<div id="lirik-container">
+    <div id="lirik-teks"></div>
+</div>
+
+<div class="background"><div class="circle one"></div><div class="circle two"></div><div class="circle three"></div></div>
+<nav><div class="logo">TIC <span>TAC</span> TO</div><div class="menu"><a href="#studio">Studio</a><a href="#games">Games</a><a href="#history">History</a><a href="#play">Play</a></div></nav>
+<header class="hero">
+<div class="hero-content">
+<div>
+    <div class="badge">🎮 INDEPENDENT GAME STUDIO</div>
+    <h1>PLAY.<br><span class="orange">LAUGH.</span><br><span class="green">REPEAT.</span></h1>
+    <p>Selamat datang di Tic Tac To — rumah kreatif untuk game kecil yang punya cerita besar.</p>
+    <a class="btn" href="#games">LIHAT GAME</a>
+    <a class="btn green-btn" href="#play">MAIN SEKARANG</a>
+</div>
+<div class="hero-board"><div class="board-preview"><div class="preview-cell">X</div><div class="preview-cell">O</div><div class="preview-cell">X</div><div class="preview-cell">O</div><div class="preview-cell">X</div><div class="preview-cell">O</div><div class="preview-cell">O</div><div class="preview-cell">X</div><div class="preview-cell">★</div></div></div>
+</div>
+</header>
+<section id="studio"><div class="container"><div class="section-title"><small>01 — ABOUT THE STUDIO</small><h2>>Kecil, kreatif, dan seru.</h2><p>Kami membuat game yang mudah dimainkan tetapi tetap punya karakter.</p></div><div class="about-text">Tic Tac To adalah perusahaan game fiksi yang menjadi rumah kreatif bagi developer, designer, dan storyteller. Kami percaya bahwa game tidak harus besar dan rumit untuk terasa spesial.</div><div class="cards"><div class="card"><div class="card-icon">🧠</div><h3>Creative</h3><p>Ide sederhana dikembangkan menjadi pengalaman bermain yang memorable.</p></div><div class="card"><div class="card-icon">🎨</div><h3>Colorful</h3><p>Desain playful menjadi ciri khas dunia Tic Tac To.</p></div><div class="card"><div class="card-icon">❤️</div><h3>For Everyone</h3><p>Game dibuat agar mudah dipahami dan menyenangkan dimainkan bersama.</p></div></div></div></section>
+<section id="games"><div class="container"><div class="section-title"><small>02 — GAME LIBRARY</small><h2>Pilih permainanmu.</h2><p>Jelajahi game yang dibuat oleh Tic Tac To.</p></div><div class="games"><div class="game-card featured"><span class="tag">AVAILABLE NOW</span><h3>⭕ Tic Tac Toe ❌</h3><p>Game papan klasik dua pemain. Letakkan tiga simbol berurutan sebelum lawanmu melakukannya.</p><a href="#play" class="btn">PLAY GAME →</a></div><div class="game-card"><span class="tag">COMING SOON</span><h3>🎲 Mystery Game</h3><p>Game baru sedang dikembangkan oleh tim Tic Tac To.</p></div></div></div></section>
+<section id="history"><div class="container"><div class="history"><div class="section-title" style="text-align:left;margin-bottom:0"><small style="color:#ffd166">03 — GAME HISTORY</small><h2>Sejarah Tic Tac Toe</h2></div><p>Tic Tac Toe merupakan permainan strategi sederhana untuk dua orang. Konsep permainan membuat pola pada grid telah muncul dalam berbagai permainan papan sejak zaman dahulu. Format modern 3×3 kemudian menjadi salah satu permainan klasik paling mudah dikenali dan akhirnya berkembang ke komputer, ponsel, dan browser.</p><div class="timeline"><div class="timeline-card"><strong>Ancient</strong><p>Konsep permainan pola pada grid sudah dikenal dalam permainan papan kuno.</p></div><div class="timeline-card"><strong>Modern Era</strong><p>Format 3×3 menjadi populer sebagai permainan dua pemain yang cepat.</p></div><div class="timeline-card"><strong>Digital</strong><p>Tic Tac Toe hadir di komputer, ponsel, dan internet.</p></div></div></div></div></section>
+<section id="play"><div class="container"><div class="section-title"><small>04 — PLAY NOW</small><h2>Tic Tac Toe</h2><p>Tantang temanmu!</p></div><div class="game-area"><div class="turn" id="status">Giliran Player X</div><div class="score"><div>❌<b id="scoreX">0</b></div><div>🤝<b id="scoreDraw">0</b></div><div>⭕<b id="scoreO">0</b></div></div><div class="game-board"><button class="cell" data-index="0"></button><button class="cell" data-index="1"></button><button class="cell" data-index="2"></button><button class="cell" data-index="3"></button><button class="cell" data-index="4"></button><button class="cell" data-index="5"></button><button class="cell" data-index="6"></button><button class="cell" data-index="7"></button><button class="cell" data-index="8"></button></div><button class="btn" style="margin-top:25px" onclick="resetGame()">🔄 ROUND BARU</button></div></div></section>
+
+<button class="music-button" id="musicButton" onclick="toggleMusic()">🎵 Sesi Potret</button>
+
+<!-- 🎵 LAGU — Pastikan file lagu.mp3 ada di folder yang sama! -->
+<audio id="music" loop preload="auto">
+<source src="lagu.mp3" type="audio/mpeg">
+Browser tidak mendukung audio.
+
+
+<footer>© 2026 TIC TAC TO GAME STUDIO<br><br>PLAY · CREATE · REPEAT 🎮</footer>
+
+<script>
+// =====================
+// 🎤 LIRIK LAGU — SESI POTRET (Ari Lesmana)
+// Waktu per baris diperkirakan sesuai irama lagu, bisa disesuaikan lagi!
+// =====================
+const LIRIK = [
+    { waktu: 0, teks: "" },
+    { waktu: 5, teks: "Sesi potret yang selalu ku benci" },
+    { waktu: 9, teks: "Aneh rasanya kau tak di sini" },
+    { waktu: 14, teks: "Susunan barisannya tak sama lagi" },
+    { waktu: 19, teks: "Oh ho ho satu dua tiga" },
+    { waktu: 23, teks: "Ini nyata kau telah pergi" },
+    { waktu: 29, teks: "Ku bertamu kerumah barumu" },
+    { waktu: 34, teks: "Tak ada kamu" },
+    { waktu: 38, teks: "Hanya papan dan namamu" },
+    { waktu: 43, teks: "Mana ocehan wewangian khasmu" },
+    { waktu: 49, teks: "Jarak ini terlalu jauh" },
+    { waktu: 54, teks: "Kalau rindu aku tak mampu" },
+    { waktu: 59, teks: "Sesal hatiku tak sempat temani kamu" },
+    { waktu: 65, teks: "Harusnya kubisikan kata ajaib ke telingamu" },
+    { waktu: 71, teks: "Soal ikhlas ternyata aku masih amatir" },
+    { waktu: 76, teks: "Masih sangat amatir" },
+    { waktu: 81, teks: "Gengsi menyelimutiku" },
+    { waktu: 86, teks: "Manusia ini kehilanganmu" },
+    { waktu: 92, teks: "" },
+    // ⚠️ Kalau lirik masih ada lanjutannya, tambah di atas ya!
+];
+
+let lirikInterval = null;
+const lirikContainer = document.getElementById("lirik-container");
+const lirikTeks = document.getElementById("lirik-teks");
+const videoContainer = document.getElementById("video-container");
+const videoLatar = document.getElementById("video-latar");
+
+// =====================
+// 🎬 MULAI VIDEO + LIRIK
+// =====================
+function mulaiSemua(){
+    videoContainer.classList.add("aktif");
+    videoLatar.currentTime = 0;
+    videoLatar.play().catch(err=>console.log("Video play"));
+    lirikContainer.classList.add("aktif");
+    lirikInterval = setInterval(() => {
+        const t = music.currentTime;
+        let teks = "";
+        for(let i = LIRIK.length-1; i >= 0; i--){
+            if(t >= LIRIK[i].waktu){
+                teks = LIRIK[i].teks;
+                break;
+            }
+        }
+        lirikTeks.innerHTML = teks ? `<span class="lirik-baris terlihat">${teks}</span>` : "";
+    }, 400);
+}
+
+// =====================
+// 🛑 HENTIKAN SEMUA
+// =====================
+function hentikanSemua(){
+    videoContainer.classList.remove("aktif");
+    videoLatar.pause();
+    lirikContainer.classList.remove("aktif");
+    lirikTeks.innerHTML = "";
+    if(lirikInterval) clearInterval(lirikInterval);
+}
+
+// =====================
+// 🎮 TIC TAC TO GAME
+// =====================
+let board = ["","","","","","","","",""];
+let currentPlayer = "X";
+let gameActive = true;
+let scoreX = 0, scoreO = 0, scoreDraw = 0;
+const cells = document.querySelectorAll(".cell");
+const status = document.getElementById("status");
+const winningConditions = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+cells.forEach(cell => {
+    cell.addEventListener("click", () => {
+        const index = cell.dataset.index;
+        if(board[index] !== "" || !gameActive) return;
+        board[index] = currentPlayer;
+        cell.textContent = currentPlayer;
+        cell.classList.add(currentPlayer.toLowerCase());
+        checkWinner();
+    });
+});
+
+function checkWinner(){
+    let winner = null;
+    for(let condition of winningConditions){
+        const a = board[condition[0]];
+        const b = board[condition[1]];
+        const c = board[condition[2]];
+        if(a !== "" && a === b && b === c){ winner = a; break;}
+    }
+    if(winner){
+        status.textContent = "🎉 PLAYER " + winner + " MENANG!";
+        winner === "X" ? scoreX++ : scoreO++;
+        document.getElementById("scoreX").textContent = scoreX;
+        document.getElementById("scoreO").textContent = scoreO;
+        gameActive = false;
+        return;
+    }
+    if(!board.includes("")){
+        status.textContent = "🤝 HASIL SERI!";
+        scoreDraw++;
+        document.getElementById("scoreDraw").textContent = scoreDraw;
+        gameActive = false;
+        return;
+    }
+    currentPlayer = currentPlayer === "X" ? "O" : "X";
+    status.textContent = "Giliran Player " + currentPlayer;
+}
+
+function resetGame(){
+    board = ["","","","","","","","",""];
+    currentPlayer = "X";
+    gameActive = true;
+    status.textContent = "Giliran Player X";
+    cells.forEach(cell => {cell.textContent = "";cell.classList.remove("x","o");});
+}
+
+// =====================
+// 🎵 MUSIC + KONTROL SEMUA
+// =====================
+const music = document.getElementById("music");
+const musicButton = document.getElementById("musicButton");
+
+function toggleMusic(){
+    if(music.paused){
+        music.play().then(()=>{
+            musicButton.textContent = "🔊 Sesi Potret — ON";
+            mulaiSemua();
+        }).catch(err=>{
+            alert("⚠️ Pastikan file lagu.mp3 ada di folder yang sama!");
+        });
+    } else {
+        music.pause();
+        musicButton.textContent = "🎵 Sesi Potret";
+        hentikanSemua();
+    }
+}
+
+music.addEventListener("ended", hentikanSemua);
+music.addEventListener("pause", hentikanSemua);
+</script>
+</body>
+</html>
